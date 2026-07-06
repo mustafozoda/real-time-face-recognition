@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Face Recognition</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Real-Time <span>Face Recognition</span></h1>
+    <div class="pills">
+      <span class="pill" id="pill-stage" title="Engine stage">starting…</span>
+      <span class="pill" id="pill-provider" title="Inference provider">—</span>
+      <span class="pill" id="pill-fps" title="Recognition FPS">— fps</span>
+      <span class="pill" id="pill-camera" title="Camera status">camera —</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="video-col">
+      <div class="card video-card">
+        <img id="stream" src="/video" alt="Live camera stream">
+      </div>
+
+      <div class="card controls">
+        <div class="control-row">
+          <input id="enroll-name" type="text" placeholder="New person's name…" maxlength="60">
+          <button id="btn-enroll" class="primary">Enroll from webcam</button>
+          <button id="btn-rescan" title="Re-index all photos in known_faces/">Rescan photo folders</button>
+        </div>
+        <div id="enroll-progress" class="muted"></div>
+        <div class="hint">
+          Or drop photos into <code>known_faces/&lt;Name&gt;/</code> and click <em>Rescan</em>.
+        </div>
+      </div>
+    </section>
+
+    <section class="side-col">
+      <div class="card">
+        <div class="card-head">
+          <h2>Known people <span id="people-count" class="badge">0</span></h2>
+        </div>
+        <ul id="people-list" class="people"></ul>
+        <div id="people-empty" class="muted">Nobody enrolled yet.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Unknown faces <span id="snap-count" class="badge">0</span></h2>
+          <button id="btn-clear-snaps" class="small danger">Clear all</button>
+        </div>
+        <div id="snap-grid" class="snap-grid"></div>
+        <div id="snap-empty" class="muted">No unknown faces captured.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Recent events</h2>
+          <a href="/api/events/export" class="link" download>Export CSV</a>
+        </div>
+        <table class="events">
+          <thead><tr><th>Time</th><th>Name</th><th>Similarity</th></tr></thead>
+          <tbody id="events-body"></tbody>
+        </table>
+        <div id="events-empty" class="muted">No events yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

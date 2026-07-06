@@ -1,0 +1,12 @@
+# Core ML stack
+numpy>=1.26,<3
+opencv-python>=4.9
+insightface>=0.7.3
+# CPU inference by default. For NVIDIA GPU:
+#   pip uninstall onnxruntime && pip install onnxruntime-gpu
+# (see README "GPU acceleration")
+onnxruntime>=1.17
+
+# Web server
+fastapi>=0.110
+uvicorn[standard]>=0.29
