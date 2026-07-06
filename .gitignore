@@ -1,0 +1,21 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Runtime data (embeddings DB, event log, snapshots)
+data/
+snapshots/
+
+# Enrolled people's photos are personal data - keep them out of git
+known_faces/*
+!known_faces/.gitkeep
+
+# Local config (created on first run with defaults)
+config.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
